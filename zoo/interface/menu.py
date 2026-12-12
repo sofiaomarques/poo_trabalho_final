@@ -1,11 +1,13 @@
 from datetime import date, timedelta
+from pathlib import Path
 from zoo.excecoes import ZooError
 from zoo.modelos.especies import ESPECIES, Golfinho, Pinguim, TartarugaMarinha, Tubarao
 from zoo.modelos.tanque import Tanque
+from zoo.servicos.persistencia import salvar
 from zoo.servicos.zoologico import Zoologico
 
 def criar_zoologico_exemplo() -> Zoologico:
-    """Dados iniciais (a especificação recomenda já vir com cadastros)."""
+    """Dados iniciais (a especificação recomenda já vir com cadastros)"""
     hoje = date.today()
     zoo = Zoologico("Zoo Aquático")
 
@@ -31,7 +33,7 @@ def criar_zoologico_exemplo() -> Zoologico:
     zoo.alojar("Sofia", "Oceanário")
     zoo.alojar("Matheus", "Oceanário")
     zoo.alojar("Lucas", "Oceanário")
-    zoo.alojar("Henrique", "Lagoa Polar")
+    zoo.alojar("Henrique", "Lagoa")
     return zoo
 
 
@@ -48,6 +50,9 @@ MENU = """
 9. Alojar animal em tanque
 0. Sair
 """
+
+
+SOMENTE_LEITURA = {"1", "7", "8"}  # opções que não alteram nada: não precisam gravar
 
 
 def _escolher_especie() -> type:
@@ -91,7 +96,7 @@ def _pendencias(zoo: Zoologico) -> None:
         print(f"- {nome}: " + "; ".join(itens))
 
 
-def executar(zoo: Zoologico) -> None:
+def executar(zoo: Zoologico, arquivo: Path) -> None:
     acoes = {
         "1": _listar,
         "2": _cadastrar,
@@ -114,6 +119,8 @@ def executar(zoo: Zoologico) -> None:
             continue
         try:
             acoes[opcao](zoo)
+            if opcao not in SOMENTE_LEITURA:
+                salvar(zoo, arquivo)   # grava após cada alteração, para não perder dados
         except ZooError as erro:       # erros de regra do domínio
             print(f"Erro: {erro}")
         except ValueError:             # int()/float() com texto inválido

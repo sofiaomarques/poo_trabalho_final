@@ -16,6 +16,17 @@ class Vacina:
         if self.validade_dias <= 0:
             raise DadoInvalidoError("A validade da vacina deve ser positiva.")
 
+    def para_dicionario(self) -> dict:
+        return {
+            "nome": self.nome,
+            "data_aplicacao": self.data_aplicacao.isoformat(),
+            "validade_dias": self.validade_dias,
+        }
+
+    @classmethod
+    def de_dicionario(cls, dados: dict) -> "Vacina":
+        return cls(dados["nome"], date.fromisoformat(dados["data_aplicacao"]), dados["validade_dias"])
+
     def get_vence_em(self) -> date:
         return self.data_aplicacao + timedelta(days=self.validade_dias)
 

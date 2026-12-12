@@ -15,7 +15,7 @@ Requisito: Python 3.10 ou mais novo. Não precisa instalar nenhuma biblioteca.
 python3 main.py
 ```
 
-O menu abre com alguns animais e tanques já cadastrados. Digite o número da opção e aperte Enter. Para sair, digite `0`. Os dados ficam só na memória: ao fechar o programa, o que foi cadastrado se perde e a próxima execução volta aos dados de exemplo.
+O menu abre com alguns animais e tanques já cadastrados. Digite o número da opção e aperte Enter. Para sair, digite `0`. Os dados são gravados em `dados/zoo.json` a cada alteração; para voltar aos dados de exemplo, apague a pasta `dados`.
 
 ---
 
@@ -31,7 +31,8 @@ Funcionalidades:
 - registrar banho/higienização e informar há quantos dias ocorreu o último;
 - registrar vacinas, com validade, e apontar as obrigatórias da espécie que faltam ou venceram;
 - relatório de pendências do dia;
-- tanques com capacidade, profundidade e tipo de água, que recusam animais incompatíveis.
+- tanques com capacidade, profundidade e tipo de água, que recusam animais incompatíveis;
+- gravação e leitura dos dados em arquivo JSON.
 
 ## 2. Modelagem do problema
 
@@ -59,6 +60,8 @@ classDiagram
         +dias_sem_banho()
         +precisa_banho()
         +pendencias()
+        +para_dicionario()
+        +de_dicionario()
         +get_dieta()*
     }
     class AnimalAquatico {
@@ -118,13 +121,14 @@ classDiagram
     ZooError <|-- AnimalJaAlimentadoError
     ZooError <|-- TanqueCheioError
     ZooError <|-- HabitatIncompativelError
+    ZooError <|-- ArquivoZooError
 ```
 
 ### 2.2 Conceitos de orientação a objetos aplicados
 
 | Conceito | Como aparece no projeto |
 |---|---|
-| **Classes e pacotes** | Três pacotes: `modelos` (entidades), `servicos` (regras de administração do zoológico) e `interface` (menu de console). |
+| **Classes e pacotes** | Três pacotes: `modelos` (entidades), `servicos` (regras de administração e persistência) e `interface` (menu de console). |
 | **Encapsulamento** | Atributos privados (`__nome`, `__peso_kg`...) acessados por `get_x()` e `set_x()`. Os setters validam o valor e lançam `DadoInvalidoError` (por exemplo, peso menor ou igual a zero). Listas internas são entregues como `tuple`, para quem está de fora não alterá-las. `Vacina` é imutável (`frozen`). |
 | **Herança** | `Animal → AnimalAquatico → Golfinho / Tubarao / TartarugaMarinha / Pinguim / PeixeBoi`. Vacina, alimentação e banho são escritos uma única vez em `Animal` e herdados por todas as espécies. |
 | **Collection** | `list` em `Animal` (vacinas), `Tanque` (animais) e `Zoologico` (animais e tanques), além de dicionários e tuplas. |
@@ -153,7 +157,7 @@ Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_d
 ## 3. Ferramentas utilizadas
 
 - **Linguagem:** Python 3.10 ou mais novo.
-- **Bibliotecas:** apenas a biblioteca padrão (`abc`, `dataclasses`, `datetime`). Nenhuma instalação extra.
+- **Bibliotecas:** apenas a biblioteca padrão (`abc`, `dataclasses`, `datetime`, `json`, `pathlib`). Nenhuma instalação extra.
 - **IDE/editor:** <!-- PREENCHER: por exemplo, VS Code -->
 - **Controle de versão:** Git e GitHub.
 - **Diagrama:** Mermaid, escrito neste próprio README.
@@ -173,7 +177,8 @@ Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_d
     │   ├── especies.py         # Golfinho, Tubarao, TartarugaMarinha, Pinguim, PeixeBoi
     │   └── tanque.py           # Tanque
     ├── servicos/
-    │   └── zoologico.py        # administração do zoológico
+    │   ├── zoologico.py        # administração do zoológico
+    │   └── persistencia.py     # leitura e gravação em JSON
     └── interface/
         └── menu.py             # menu de console e dados de exemplo
 ```
@@ -184,14 +189,13 @@ Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_d
 
 ### Resultados
 
-O sistema roda pelo terminal e cobre o controle de vacinas, alimentação e banho dos animais aquáticos, com tanques. Todos os conceitos de orientação a objetos pedidos na especificação estão aplicados, e o tratamento de erros evita que uma entrada inválida encerre o programa.
+O sistema roda pelo terminal e cobre o controle de vacinas, alimentação e banho dos animais aquáticos, com tanques e gravação em arquivo. Todos os conceitos de orientação a objetos pedidos na especificação estão aplicados, e o tratamento de erros evita que uma entrada inválida encerre o programa.
 
 A expansão para o zoológico inteiro foi o critério central da modelagem: para incluir mamíferos terrestres, por exemplo, basta criar `AnimalTerrestre(Animal)` e suas espécies, sem alterar `Animal` nem `Zoologico`.
 
 ### Limitações
 
 - Interface apenas em console.
-- Os dados não são gravados em arquivo: ao fechar o programa, o que foi cadastrado se perde.
 - Não há opções de editar ou excluir um animal pelo menu (os métodos `set_` já existem nas classes).
 - Valores de dieta, vacinas e intervalos de banho são ilustrativos, e não dados veterinários.
 

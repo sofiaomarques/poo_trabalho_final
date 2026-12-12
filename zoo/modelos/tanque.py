@@ -43,6 +43,21 @@ class Tanque:
             raise DadoInvalidoError(f"{animal.get_nome()} não está no tanque '{self.__nome}'.")
         self.__animais.remove(animal)
 
+    def para_dicionario(self) -> dict:
+        # Guarda só os nomes dos animais; quem recarrega religa cada nome ao animal.
+        return {
+            "nome": self.__nome,
+            "capacidade": self.__capacidade,
+            "profundidade_m": self.__profundidade_m,
+            "agua_salgada": self.__agua_salgada,
+            "animais": [a.get_nome() for a in self.__animais],
+        }
+
+    @classmethod
+    def de_dicionario(cls, dados: dict) -> "Tanque":
+        """Recria o tanque vazio; os animais são alojados depois, pelo carregador."""
+        return cls(dados["nome"], dados["capacidade"], dados["profundidade_m"], dados["agua_salgada"])
+
     def __str__(self) -> str:
         agua = "salgada" if self.__agua_salgada else "doce"
         return (f"Tanque '{self.__nome}' — água {agua}, {self.__profundidade_m} m, "

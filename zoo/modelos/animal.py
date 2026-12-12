@@ -10,6 +10,14 @@ def _dia(hoje: date | None) -> date:
     return hoje or date.today()
 
 
+def _data_para_texto(dia: date | None) -> str | None:
+    return dia.isoformat() if dia else None
+
+
+def _texto_para_data(texto: str | None) -> date | None:
+    return date.fromisoformat(texto) if texto else None
+
+
 class Animal(ABC):
     """Classe-mãe de todos os animais do zoológico.
 
@@ -122,6 +130,28 @@ class Animal(ABC):
     # ---------- contrato que cada espécie deve cumprir ----------
     @abstractmethod
     def get_dieta(self) -> str: ...
+
+    # ---------- gravação em JSON ----------
+    def para_dicionario(self) -> dict:
+        """Estado do animal em tipos simples (texto/número/lista), pronto para virar JSON."""
+        return {
+            "especie": type(self).__name__,
+            "nome": self.__nome,
+            "idade": self.__idade,
+            "peso_kg": self.__peso_kg,
+            "vacinas": [v.para_dicionario() for v in self.__vacinas],
+            "ultima_alimentacao": _data_para_texto(self.__ultima_alimentacao),
+            "ultimo_banho": _data_para_texto(self.__ultimo_banho),
+        }
+
+    @classmethod
+    def de_dicionario(cls, dados: dict) -> "Animal":
+        """Recria o animal; `cls` é a espécie concreta (Golfinho, Tubarao...)."""
+        animal = cls(dados["nome"], dados["idade"], dados["peso_kg"])
+        animal.__vacinas = [Vacina.de_dicionario(v) for v in dados["vacinas"]]
+        animal.__ultima_alimentacao = _texto_para_data(dados["ultima_alimentacao"])
+        animal.__ultimo_banho = _texto_para_data(dados["ultimo_banho"])
+        return animal
 
     # ---------- apresentação ----------
     def pendencias(self, hoje: date | None = None) -> list[str]:
