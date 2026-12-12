@@ -208,16 +208,16 @@ A expansão para o zoológico inteiro foi o critério central da modelagem: para
 - **Gravar relações entre objetos em JSON:** um tanque guarda objetos `Animal`, mas o JSON só guarda texto e números. A solução foi gravar o nome de cada animal no tanque e, ao carregar, recriar primeiro os animais e depois religar cada nome ao objeto certo.
 - **Regras que dependem da data:** alimentação, banho e validade das vacinas mudam com o dia. Para testar sem esperar o dia seguinte, os métodos passaram a receber `hoje` como parâmetro opcional.
 - **Pensar na expansão desde o início:** decidir o que fica em `Animal`, o que fica em `AnimalAquatico` e o que é de cada espécie levou algumas versões até o diagrama ficar estável.
-- **Versão do Python:** parte do grupo tinha o Python 3.9 instalado, e a sintaxe de tipos `date | None` só funciona a partir do 3.10. Foi preciso atualizar o Python para rodar o projeto.
-- **Trabalho em grupo com Git:** dividir as tarefas e juntar o código de quatro pessoas no mesmo repositório sem conflitos.
 
 ### Reflexão sobre a aprendizagem
 
 <!-- RASCUNHO: revisar e ajustar com a percepção real do grupo -->
 
-O projeto mostrou na prática para que servem os conceitos vistos em aula. A herança deixou de ser só um exemplo de livro quando percebemos que vacina, alimentação e banho foram escritos uma única vez em `Animal` e passaram a valer para todas as espécies. O polimorfismo ficou claro com `get_dieta()` e com os atributos de classe que cada espécie sobrescreve: o `Zoologico` trata todos os animais da mesma forma, sem saber qual é a espécie.
+Aplicar neste projeto os conceitos vistos em sala nos permitiu consolidar o assunto e o aprendizado, já que ele é um pouco maior do que os exercícios que praticamos ao longo do período. Com a herança, vacina, alimentação e banho foram escritos uma única vez em `Animal` e passaram a valer para todas as espécies. O polimorfismo ficou claro com `get_dieta()` e com os atributos de classe que cada espécie sobrescreve: o `Zoologico` trata todos os animais da mesma forma, sem saber qual é a espécie.
 
 Também aprendemos que criar exceções próprias deixa o código mais organizado: as classes de modelo só lançam o erro, e o menu decide como mostrar a mensagem ao usuário. Em relação ao Python, a linguagem é simples de começar, mas exige disciplina para manter as convenções de orientação a objetos, já que ela não obriga o uso de atributos privados nem de tipos.
+
+Outro aprendizado foi o uso do Git. Ao longo do projeto entendemos como funcionam commits, branches, push e pull requests, e isso contribuiu para a organização do trabalho, o versionamento do código e o trabalho em equipe.
 
 ### Feedback e sugestões para a disciplina
 
