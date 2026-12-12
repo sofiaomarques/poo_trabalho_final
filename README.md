@@ -129,7 +129,7 @@ classDiagram
 | Conceito | Como aparece no projeto |
 |---|---|
 | **Classes e pacotes** | Três pacotes: `modelos` (entidades), `servicos` (regras de administração e persistência) e `interface` (menu de console). |
-| **Encapsulamento** | Atributos privados (`__nome`, `__peso_kg`...) acessados por `get_x()` e `set_x()`. Os setters validam o valor e lançam `DadoInvalidoError` (por exemplo, peso menor ou igual a zero). Listas internas são entregues como `tuple`, para quem está de fora não alterá-las. `Vacina` é imutável (`frozen`). |
+| **Encapsulamento** | Atributos privados (`__nome`, `__peso_kg`...) acessados por `get_x()` e `set_x()`. Os setters validam o tipo e o valor e lançam `DadoInvalidoError` (por exemplo, idade em texto ou peso menor ou igual a zero). Listas internas são entregues como `tuple`, para quem está de fora não alterá-las. `Vacina` é imutável (`frozen`). |
 | **Herança** | `Animal → AnimalAquatico → Golfinho / Tubarao / TartarugaMarinha / Pinguim / PeixeBoi`. Vacina, alimentação e banho são escritos uma única vez em `Animal` e herdados por todas as espécies. |
 | **Collection** | `list` em `Animal` (vacinas), `Tanque` (animais) e `Zoologico` (animais e tanques), além de dicionários e tuplas. |
 | **Polimorfismo** | `get_dieta()` é abstrato em `Animal` e cada espécie devolve a sua. `dar_banho()` é sobrescrito em `AnimalAquatico` (higieniza o tanque). Atributos de classe como `VACINAS_OBRIGATORIAS` e `INTERVALO_BANHO_DIAS` mudam por espécie, e `Animal` usa o valor certo sem saber qual espécie é. `Zoologico` só conhece `Animal`. |
@@ -141,6 +141,7 @@ Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_d
 ### 2.3 Regras 
 
 - **Vacinado:** o animal está vacinado se, para cada vacina obrigatória da espécie, existe uma aplicação ainda dentro da validade.
+- **Nome da vacina:** só são aceitas as vacinas da lista da espécie. A comparação ignora maiúsculas e acentos (`morbilivirus` vale como `Morbilivírus`), e a vacina é gravada com o nome oficial. Um nome fora da lista lança `DadoInvalidoError`.
 - **Alimentado no dia:** a segunda tentativa de alimentar no mesmo dia lança `AnimalJaAlimentadoError`.
 - **Banho:** o sistema calcula os dias desde o último banho e compara com o intervalo da espécie (3 dias no golfinho, 15 na tartaruga, por exemplo). Quem nunca tomou banho sempre aparece como pendente.
 - **Tanque:** só aceita animal se houver vaga (`TanqueCheioError`), se o tipo de água combinar e se a profundidade for suficiente (`HabitatIncompativelError`).
@@ -158,7 +159,7 @@ Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_d
 
 - **Linguagem:** Python 3.10 ou mais novo.
 - **Bibliotecas:** apenas a biblioteca padrão (`abc`, `dataclasses`, `datetime`, `json`, `pathlib`). Nenhuma instalação extra.
-- **IDE/editor:** <!-- PREENCHER: por exemplo, VS Code -->
+- **IDE/editor:** Visual Studio Code.
 - **Controle de versão:** Git e GitHub.
 - **Diagrama:** Mermaid, escrito neste próprio README.
 
@@ -201,12 +202,28 @@ A expansão para o zoológico inteiro foi o critério central da modelagem: para
 
 ### Dificuldades encontradas
 
-<!-- PREENCHER com as dificuldades reais da equipe -->
+<!-- RASCUNHO: revisar e ajustar com as experiências reais do grupo -->
+
+- **Encapsulamento em Python:** a linguagem não tem `private` como Java. Tivemos que entender o *name mangling* dos atributos com `__` e por que `de_dicionario()` consegue preencher esses atributos (ele é um método da própria classe).
+- **Gravar relações entre objetos em JSON:** um tanque guarda objetos `Animal`, mas o JSON só guarda texto e números. A solução foi gravar o nome de cada animal no tanque e, ao carregar, recriar primeiro os animais e depois religar cada nome ao objeto certo.
+- **Regras que dependem da data:** alimentação, banho e validade das vacinas mudam com o dia. Para testar sem esperar o dia seguinte, os métodos passaram a receber `hoje` como parâmetro opcional.
+- **Pensar na expansão desde o início:** decidir o que fica em `Animal`, o que fica em `AnimalAquatico` e o que é de cada espécie levou algumas versões até o diagrama ficar estável.
+- **Versão do Python:** parte do grupo tinha o Python 3.9 instalado, e a sintaxe de tipos `date | None` só funciona a partir do 3.10. Foi preciso atualizar o Python para rodar o projeto.
+- **Trabalho em grupo com Git:** dividir as tarefas e juntar o código de quatro pessoas no mesmo repositório sem conflitos.
 
 ### Reflexão sobre a aprendizagem
 
-<!-- PREENCHER: percepção sincera sobre a aprendizagem da linguagem e do paradigma de orientação a objetos -->
+<!-- RASCUNHO: revisar e ajustar com a percepção real do grupo -->
+
+O projeto mostrou na prática para que servem os conceitos vistos em aula. A herança deixou de ser só um exemplo de livro quando percebemos que vacina, alimentação e banho foram escritos uma única vez em `Animal` e passaram a valer para todas as espécies. O polimorfismo ficou claro com `get_dieta()` e com os atributos de classe que cada espécie sobrescreve: o `Zoologico` trata todos os animais da mesma forma, sem saber qual é a espécie.
+
+Também aprendemos que criar exceções próprias deixa o código mais organizado: as classes de modelo só lançam o erro, e o menu decide como mostrar a mensagem ao usuário. Em relação ao Python, a linguagem é simples de começar, mas exige disciplina para manter as convenções de orientação a objetos, já que ela não obriga o uso de atributos privados nem de tipos.
 
 ### Feedback e sugestões para a disciplina
 
-<!-- PREENCHER -->
+<!-- RASCUNHO: revisar e ajustar com a opinião real do grupo -->
+
+- O projeto final foi a parte que mais ajudou a fixar o conteúdo, porque obriga a tomar decisões de modelagem em vez de só seguir um exemplo.
+- Sugerimos começar o projeto mais cedo no período, com uma entrega parcial do diagrama de classes, para receber retorno antes de escrever o código.
+- Seria útil ter uma aula curta sobre Git e trabalho em grupo no início da disciplina.
+- Mais exercícios práticos sobre exceções e classes abstratas ajudariam antes do projeto.
