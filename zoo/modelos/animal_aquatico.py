@@ -4,7 +4,7 @@ from zoo.modelos.animal import Animal
 class AnimalAquatico(Animal):
     """Animal que depende de água para viver (herda tudo de Animal).
 
-    Acrescenta o que só faz sentido para aquáticos: tipo de água e
+    Acrescenta o que faz sentido para aquáticos: tipo de água e
     profundidade mínima do habitat. Para expandir o zoológico, basta criar
     outras classes intermediárias (AnimalTerrestre, Ave...) ao lado desta.
     """
