@@ -221,9 +221,4 @@ Outro aprendizado foi o uso do Git. Ao longo do projeto entendemos como funciona
 
 ### Feedback e sugestões para a disciplina
 
-<!-- RASCUNHO: revisar e ajustar com a opinião real do grupo -->
-
-- O projeto final foi a parte que mais ajudou a fixar o conteúdo, porque obriga a tomar decisões de modelagem em vez de só seguir um exemplo.
-- Sugerimos começar o projeto mais cedo no período, com uma entrega parcial do diagrama de classes, para receber retorno antes de escrever o código.
-- Seria útil ter uma aula curta sobre Git e trabalho em grupo no início da disciplina.
-- Mais exercícios práticos sobre exceções e classes abstratas ajudariam antes do projeto.
+<!-- PREENCHER: feedback e sugestões do grupo para a disciplina -->
