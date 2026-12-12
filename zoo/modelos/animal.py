@@ -1,3 +1,4 @@
+import unicodedata
 from abc import ABC, abstractmethod
 from datetime import date
 
@@ -16,6 +17,12 @@ def _data_para_texto(dia: date | None) -> str | None:
 
 def _texto_para_data(texto: str | None) -> date | None:
     return date.fromisoformat(texto) if texto else None
+
+
+def _normalizar(texto: str) -> str:
+    """Ignora maiúsculas, acentos e espaços nas pontas ("morbilivirus" == "Morbilivírus")."""
+    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return sem_acento.strip().casefold()
 
 
 class Animal(ABC):
@@ -49,7 +56,9 @@ class Animal(ABC):
         return self.__nome
 
     def set_nome(self, valor: str) -> None:
-        if not valor or not valor.strip():
+        if not isinstance(valor, str):
+            raise DadoInvalidoError("O nome do animal deve ser um texto.")
+        if not valor.strip():
             raise DadoInvalidoError("O nome do animal não pode ser vazio.")
         self.__nome = valor.strip()
 
@@ -57,6 +66,9 @@ class Animal(ABC):
         return self.__idade
 
     def set_idade(self, valor: int) -> None:
+        # bool é subclasse de int em Python, por isso é recusado à parte
+        if isinstance(valor, bool) or not isinstance(valor, int):
+            raise DadoInvalidoError("A idade deve ser um número inteiro.")
         if valor < 0:
             raise DadoInvalidoError("A idade não pode ser negativa.")
         self.__idade = valor
@@ -65,6 +77,8 @@ class Animal(ABC):
         return self.__peso_kg
 
     def set_peso_kg(self, valor: float) -> None:
+        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+            raise DadoInvalidoError("O peso deve ser um número.")
         if valor <= 0:
             raise DadoInvalidoError("O peso deve ser maior que zero.")
         self.__peso_kg = valor
@@ -81,7 +95,20 @@ class Animal(ABC):
 
     # ---------- vacinação ----------
     def vacinar(self, nome_vacina: str, hoje: date | None = None, validade_dias: int = 365) -> Vacina:
-        vacina = Vacina(nome_vacina, _dia(hoje), validade_dias)
+        """Registra uma vacina da lista da espécie; recusa nomes que não estão nela."""
+        if not isinstance(nome_vacina, str):
+            raise DadoInvalidoError("O nome da vacina deve ser um texto.")
+        nome_oficial = next(
+            (v for v in self.VACINAS_OBRIGATORIAS if _normalizar(v) == _normalizar(nome_vacina)),
+            None,
+        )
+        if nome_oficial is None:
+            aceitas = ", ".join(self.VACINAS_OBRIGATORIAS) or "nenhuma"
+            raise DadoInvalidoError(
+                f"Vacina '{nome_vacina.strip()}' não é usada em {type(self).__name__}. Aceitas: {aceitas}."
+            )
+        # Guarda sempre o nome oficial, para a checagem de pendências reconhecer a vacina.
+        vacina = Vacina(nome_oficial, _dia(hoje), validade_dias)
         self.__vacinas.append(vacina)
         return vacina
 
