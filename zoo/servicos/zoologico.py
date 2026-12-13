@@ -49,7 +49,10 @@ class Zoologico:
     def alojar(self, nome_animal: str, nome_tanque: str) -> None:
         animal = self.buscar_animal(nome_animal)
         # Se já estava em outro tanque, só sai de lá depois de entrar no novo.
-        atual = next((t for t in self.__tanques if animal in t.get_animais()), None)
+        atual = None
+        for tanque in self.__tanques:
+            if animal in tanque.get_animais():
+                atual = tanque
         self.buscar_tanque(nome_tanque).adicionar(animal)
         if atual is not None:
             atual.remover(animal)
