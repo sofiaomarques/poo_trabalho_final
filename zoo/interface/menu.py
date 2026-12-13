@@ -33,7 +33,7 @@ def criar_zoologico_exemplo() -> Zoologico:
     zoo.alojar("Sofia", "Oceanário")
     zoo.alojar("Matheus", "Oceanário")
     zoo.alojar("Lucas", "Oceanário")
-    zoo.alojar("Henrique", "Lagoa Polar")
+    zoo.alojar("Henrique", "Lagoa")
     return zoo
 
 
