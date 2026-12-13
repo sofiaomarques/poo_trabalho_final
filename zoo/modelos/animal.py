@@ -1,4 +1,3 @@
-import unicodedata
 from abc import ABC, abstractmethod
 from datetime import date
 
@@ -17,12 +16,6 @@ def _data_para_texto(dia: date | None) -> str | None:
 
 def _texto_para_data(texto: str | None) -> date | None:
     return date.fromisoformat(texto) if texto else None
-
-
-def _normalizar(texto: str) -> str:
-    """Ignora maiúsculas, acentos e espaços nas pontas ("morbilivirus" == "Morbilivírus")."""
-    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
-    return sem_acento.strip().casefold()
 
 
 class Animal(ABC):
@@ -99,7 +92,7 @@ class Animal(ABC):
         if not isinstance(nome_vacina, str):
             raise DadoInvalidoError("O nome da vacina deve ser um texto.")
         nome_oficial = next(
-            (v for v in self.VACINAS_OBRIGATORIAS if _normalizar(v) == _normalizar(nome_vacina)),
+            (v for v in self.VACINAS_OBRIGATORIAS if v.lower() == nome_vacina.strip().lower()),
             None,
         )
         if nome_oficial is None:
