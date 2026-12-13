@@ -82,10 +82,10 @@ class Animal(ABC):
     # ---------- vacinação ----------
     def vacinar(self, nome_vacina: str, hoje: date | None = None, validade_dias: int = 365) -> Vacina:
         """Registra uma vacina da lista da espécie; recusa nomes que não estão nela."""
-        nome_oficial = next(
-            (v for v in self.VACINAS_OBRIGATORIAS if v.lower() == nome_vacina.strip().lower()),
-            None,
-        )
+        nome_oficial = None
+        for obrigatoria in self.VACINAS_OBRIGATORIAS:
+            if obrigatoria.lower() == nome_vacina.strip().lower():
+                nome_oficial = obrigatoria
         if nome_oficial is None:
             aceitas = ", ".join(self.VACINAS_OBRIGATORIAS) or "nenhuma"
             raise DadoInvalidoError(
