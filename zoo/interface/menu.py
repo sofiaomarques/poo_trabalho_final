@@ -88,6 +88,12 @@ def _vacinar(zoo: Zoologico) -> None:
     print("Vacina registrada.")
 
 
+def _alimentar(zoo: Zoologico) -> None:
+    animal = zoo.buscar_animal(input("Nome: "))
+    kg = animal.alimentar()
+    print(f"{animal.get_nome()} recebeu {kg} kg de {animal.get_dieta().lower()}.")
+
+
 def _pendencias(zoo: Zoologico) -> None:
     relatorio = zoo.relatorio_pendencias()
     if not relatorio:
@@ -100,7 +106,7 @@ def executar(zoo: Zoologico, arquivo: Path) -> None:
     acoes = {
         "1": _listar,
         "2": _cadastrar,
-        "3": lambda z: print(f"{(a := z.buscar_animal(input('Nome: '))).get_nome()} recebeu {a.alimentar()} kg de {a.get_dieta().lower()}."),
+        "3": _alimentar,
         "4": lambda z: print("\n".join(z.alimentar_todos())),
         "5": lambda z: print(z.buscar_animal(input("Nome: ")).dar_banho()),
         "6": _vacinar,
