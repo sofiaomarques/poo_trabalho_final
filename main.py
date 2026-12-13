@@ -13,9 +13,7 @@ def iniciar():
         try:
             return carregar(ARQUIVO)
         except ArquivoZooError as erro:
-            copia = ARQUIVO.with_suffix(".corrompido")
-            ARQUIVO.replace(copia)
-            print(f"Aviso: {erro}\nO arquivo foi guardado como '{copia.name}'; iniciando com dados de exemplo.")
+            print(f"Aviso: {erro}\nIniciando com dados de exemplo.")
     zoo = criar_zoologico_exemplo()
     salvar(zoo, ARQUIVO)
     return zoo
