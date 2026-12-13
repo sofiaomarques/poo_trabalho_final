@@ -18,12 +18,9 @@ def salvar(zoo: Zoologico, caminho: Path) -> None:
         "animais": [a.para_dicionario() for a in zoo.get_animais()],
         "tanques": [t.para_dicionario() for t in zoo.get_tanques()],
     }
-    temporario = caminho.with_suffix(".tmp")
     try:
         caminho.parent.mkdir(parents=True, exist_ok=True)
-        # Grava num arquivo temporário e só então troca: evita deixar o JSON pela metade
-        temporario.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
-        temporario.replace(caminho)
+        caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
     except OSError as erro:
         raise ArquivoZooError(f"Não foi possível gravar '{caminho}': {erro}") from erro
 

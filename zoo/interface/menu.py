@@ -12,7 +12,7 @@ def criar_zoologico_exemplo() -> Zoologico:
     zoo = Zoologico("Zoo Aquático")
 
     zoo.cadastrar_tanque(Tanque("Oceanário", capacidade=3, profundidade_m=8))
-    zoo.cadastrar_tanque(Tanque("Lagoa Polar", capacidade=4, profundidade_m=2))
+    zoo.cadastrar_tanque(Tanque("Lagoa", capacidade=4, profundidade_m=2))
 
     sofia = Golfinho("Sofia", 8, 180)
     matheus = Tubarao("Matheus", 12, 400)
