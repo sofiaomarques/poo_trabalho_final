@@ -49,9 +49,7 @@ class Animal(ABC):
         return self.__nome
 
     def set_nome(self, valor: str) -> None:
-        if not isinstance(valor, str):
-            raise DadoInvalidoError("O nome do animal deve ser um texto.")
-        if not valor.strip():
+        if not valor or not valor.strip():
             raise DadoInvalidoError("O nome do animal não pode ser vazio.")
         self.__nome = valor.strip()
 
@@ -59,9 +57,6 @@ class Animal(ABC):
         return self.__idade
 
     def set_idade(self, valor: int) -> None:
-        # bool é subclasse de int em Python, por isso é recusado à parte
-        if isinstance(valor, bool) or not isinstance(valor, int):
-            raise DadoInvalidoError("A idade deve ser um número inteiro.")
         if valor < 0:
             raise DadoInvalidoError("A idade não pode ser negativa.")
         self.__idade = valor
@@ -70,8 +65,6 @@ class Animal(ABC):
         return self.__peso_kg
 
     def set_peso_kg(self, valor: float) -> None:
-        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
-            raise DadoInvalidoError("O peso deve ser um número.")
         if valor <= 0:
             raise DadoInvalidoError("O peso deve ser maior que zero.")
         self.__peso_kg = valor
@@ -89,8 +82,6 @@ class Animal(ABC):
     # ---------- vacinação ----------
     def vacinar(self, nome_vacina: str, hoje: date | None = None, validade_dias: int = 365) -> Vacina:
         """Registra uma vacina da lista da espécie; recusa nomes que não estão nela."""
-        if not isinstance(nome_vacina, str):
-            raise DadoInvalidoError("O nome da vacina deve ser um texto.")
         nome_oficial = next(
             (v for v in self.VACINAS_OBRIGATORIAS if v.lower() == nome_vacina.strip().lower()),
             None,
