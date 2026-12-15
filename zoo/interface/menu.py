@@ -94,6 +94,13 @@ def _alimentar(zoo: Zoologico) -> None:
     print(f"{animal.get_nome()} recebeu {kg} kg de {animal.get_dieta().lower()}.")
 
 
+def _alojar(zoo: Zoologico) -> None:
+    animal = input("Animal: ")
+    tanque = input("Tanque: ")
+    zoo.alojar(animal, tanque)
+    print(f"{animal} alojado em '{tanque}'.")
+
+
 def _pendencias(zoo: Zoologico) -> None:
     relatorio = zoo.relatorio_pendencias()
     if not relatorio:
@@ -112,7 +119,7 @@ def executar(zoo: Zoologico, arquivo: Path) -> None:
         "6": _vacinar,
         "7": _pendencias,
         "8": lambda z: print("\n".join(str(t) for t in z.get_tanques())),
-        "9": lambda z: z.alojar(input("Animal: "), input("Tanque: ")),
+        "9": _alojar,
     }
     while True:
         print(MENU)
