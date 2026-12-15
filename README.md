@@ -161,7 +161,7 @@ classDiagram
 | **Collection** | `list` em `Animal` (vacinas), `Tanque` (animais) e `Zoologico` (animais e tanques), além de dicionários e tuplas. |
 | **Polimorfismo** | `get_dieta()` é abstrato em `Animal` e cada espécie devolve a sua. `dar_banho()` é sobrescrito em `AnimalAquatico` (higieniza o tanque). Atributos de classe como `VACINAS_OBRIGATORIAS` e `INTERVALO_BANHO_DIAS` mudam por espécie, e `Animal` usa o valor certo sem saber qual espécie é. `Zoologico` só conhece `Animal`. |
 | **Estruturas básicas** | Laços, condicionais, funções, dicionários, compreensões de lista, tipos com anotação. |
-| **Exceções** | Hierarquia própria com base em `ZooError` (ver diagrama). O menu captura `ZooError` e `ValueError` e mostra a mensagem, sem encerrar o programa. |
+| **Exceções** | Hierarquia própria com base em `ZooError` (ver diagrama). O menu captura `ZooError` e `ValueError` e mostra a mensagem. Qualquer outro erro inesperado também é capturado: o menu avisa e continua, sem encerrar o programa. |
 
 Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_dieta()` é abstrato.
 
