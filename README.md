@@ -129,7 +129,7 @@ classDiagram
 | Conceito | Como aparece no projeto |
 |---|---|
 | **Classes e pacotes** | Três pacotes: `modelos` (entidades), `servicos` (regras de administração e persistência) e `interface` (menu de console). |
-| **Encapsulamento** | Atributos privados (`__nome`, `__peso_kg`...) acessados por `get_x()` e `set_x()`. Os setters validam o tipo e o valor e lançam `DadoInvalidoError` (por exemplo, idade em texto ou peso menor ou igual a zero). Listas internas são entregues como `tuple`, para quem está de fora não alterá-las. `Vacina` é imutável (`frozen`). |
+| **Encapsulamento** | Atributos privados (`__nome`, `__peso_kg`...) acessados por `get_x()` e `set_x()`. Os setters validam o valor e lançam `DadoInvalidoError` (por exemplo, nome vazio, idade negativa ou peso menor ou igual a zero). A conversão do que o usuário digita fica no menu: `int()` e `float()` lançam `ValueError` se vier texto, e o menu mostra a mensagem de erro. Listas internas são entregues como `tuple`, para quem está de fora não alterá-las. `Vacina` é imutável (`frozen`). |
 | **Herança** | `Animal → AnimalAquatico → Golfinho / Tubarao / TartarugaMarinha / Pinguim / PeixeBoi`. Vacina, alimentação e banho são escritos uma única vez em `Animal` e herdados por todas as espécies. |
 | **Collection** | `list` em `Animal` (vacinas), `Tanque` (animais) e `Zoologico` (animais e tanques), além de dicionários e tuplas. |
 | **Polimorfismo** | `get_dieta()` é abstrato em `Animal` e cada espécie devolve a sua. `dar_banho()` é sobrescrito em `AnimalAquatico` (higieniza o tanque). Atributos de classe como `VACINAS_OBRIGATORIAS` e `INTERVALO_BANHO_DIAS` mudam por espécie, e `Animal` usa o valor certo sem saber qual espécie é. `Zoologico` só conhece `Animal`. |
@@ -141,7 +141,7 @@ Classes abstratas: `Animal` não pode ser instanciada diretamente, porque `get_d
 ### 2.3 Regras 
 
 - **Vacinado:** o animal está vacinado se, para cada vacina obrigatória da espécie, existe uma aplicação ainda dentro da validade.
-- **Nome da vacina:** só são aceitas as vacinas da lista da espécie. A comparação ignora maiúsculas e acentos (`morbilivirus` vale como `Morbilivírus`), e a vacina é gravada com o nome oficial. Um nome fora da lista lança `DadoInvalidoError`.
+- **Nome da vacina:** só são aceitas as vacinas da lista da espécie. A comparação ignora maiúsculas e espaços nas pontas (`morbilivírus` vale como `Morbilivírus`), mas não ignora acentos: `morbilivirus` sem acento é recusado. Quando o nome não bate, a mensagem de erro mostra as vacinas aceitas para a espécie. A vacina é gravada com o nome oficial. Um nome fora da lista lança `DadoInvalidoError`.
 - **Alimentado no dia:** a segunda tentativa de alimentar no mesmo dia lança `AnimalJaAlimentadoError`.
 - **Banho:** o sistema calcula os dias desde o último banho e compara com o intervalo da espécie (3 dias no golfinho, 15 na tartaruga, por exemplo). Quem nunca tomou banho sempre aparece como pendente.
 - **Tanque:** só aceita animal se houver vaga (`TanqueCheioError`), se o tipo de água combinar e se a profundidade for suficiente (`HabitatIncompativelError`).
