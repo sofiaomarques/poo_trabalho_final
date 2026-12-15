@@ -148,3 +148,5 @@ def executar(zoo: Zoologico, arquivo: Path) -> None:
             print(f"Erro: {erro}")
         except ValueError:             # int()/float() com texto inválido
             print("Erro: valor numérico inválido.")
+        except Exception as erro:      # qualquer outro erro: avisa e continua no menu
+            print(f"Erro inesperado: {erro}")
