@@ -41,6 +41,9 @@ Funcionalidades:
 classDiagram
     class Animal {
         <<abstract>>
+        +VACINAS_OBRIGATORIAS
+        +INTERVALO_BANHO_DIAS
+        +PERCENTUAL_PESO_DIETA
         -nome
         -idade
         -peso_kg
@@ -50,6 +53,9 @@ classDiagram
         +get_nome() / set_nome()
         +get_idade() / set_idade()
         +get_peso_kg() / set_peso_kg()
+        +get_vacinas()
+        +get_ultima_alimentacao()
+        +get_ultimo_banho()
         +vacinar()
         +esta_vacinado()
         +vacinas_pendentes()
@@ -70,17 +76,29 @@ classDiagram
         +dar_banho()
         +tipo_de_agua()
     }
-    class Golfinho
-    class Tubarao
-    class TartarugaMarinha
-    class Pinguim
-    class PeixeBoi
+    class Golfinho {
+        +get_dieta()
+    }
+    class Tubarao {
+        +get_dieta()
+    }
+    class TartarugaMarinha {
+        +get_dieta()
+    }
+    class Pinguim {
+        +get_dieta()
+    }
+    class PeixeBoi {
+        +get_dieta()
+    }
     class Vacina {
         +nome
         +data_aplicacao
         +validade_dias
         +valida_em()
         +get_vence_em()
+        +para_dicionario()
+        +de_dicionario()
     }
     class Tanque {
         -nome
@@ -88,16 +106,25 @@ classDiagram
         -profundidade_m
         -agua_salgada
         -animais : list~AnimalAquatico~
+        +get_nome()
+        +get_capacidade()
+        +get_animais()
         +adicionar()
         +remover()
+        +para_dicionario()
+        +de_dicionario()
     }
     class Zoologico {
         -nome
         -animais : list~Animal~
         -tanques : list~Tanque~
+        +get_nome()
+        +get_animais()
+        +get_tanques()
         +cadastrar_animal()
         +cadastrar_tanque()
         +buscar_animal()
+        +buscar_tanque()
         +alojar()
         +alimentar_todos()
         +relatorio_pendencias()
