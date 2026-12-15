@@ -223,5 +223,4 @@ Gostamos de ter um projeto final livre, em que o grupo escolhe o tema. Isso deu 
 Algumas sugestões:
 
 - Ter mais exercícios práticos com exceções e com leitura e gravação de arquivos antes do projeto. Foram as partes em que mais travamos.
-- Dar uma introdução rápida a Git e GitHub no começo do período. Muita gente do grupo aprendeu na hora do projeto, e teria sido mais fácil chegar sabendo o básico.
 - Fazer um checkpoint no meio do projeto, com uma conversa rápida sobre o diagrama de classes. Um retorno nessa fase teria evitado algumas mudanças grandes que fizemos depois.
